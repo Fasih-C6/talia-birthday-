@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Talia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFE9F1;--bg2:#FFD6E6;--pink:#FF8FB5;--deep:#C2336B;--ink:#5A2440;--soft:#FFF6F9;--gold:#FFC857}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg) 0%,#FFF3F7 45%,var(--bg2) 100%);overflow-x:hidden;line-height:1.6}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;margin:0;color:var(--deep)}
+a{color:var(--deep)}
+section{position:relative;max-width:1000px;margin:0 auto;padding:72px 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(194,51,107,.28);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 26px rgba(194,51,107,.35)}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:none;border:2px solid var(--deep)}
+.btn.small{min-height:44px;padding:0 18px;font-size:14px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.rise{position:absolute;bottom:-40px;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+.conf{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg);opacity:.8}}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding-top:40px}
+.hero .hi{font-size:18px;font-weight:600;max-width:560px}
+.hero h1{font-size:clamp(44px,10vw,92px);line-height:1.1;background:linear-gradient(90deg,#C2336B,#FF7FA8,#C2336B);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.balloon{position:absolute;width:74px;animation:float 6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-26px) rotate(4deg)}}
+.hero-gift{width:110px;animation:bounce 1.8s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px) rotate(-5deg)}60%{transform:translateY(-8px) rotate(5deg)}}
+.count{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.count div{background:#fff;border-radius:18px;padding:10px 16px;min-width:76px;box-shadow:0 6px 16px rgba(255,143,181,.3)}
+.count b{display:block;font-size:30px;color:var(--deep)}
+.count span{font-size:13px;font-weight:600}
+.scroll-hint{margin-top:10px;font-size:14px;animation:bounce 2s infinite}
+/* cards */
+.panel{background:#fff;border-radius:28px;padding:28px;box-shadow:0 14px 40px rgba(255,143,181,.28)}
+.head{text-align:center;margin-bottom:28px}
+.head h2{font-size:clamp(32px,6vw,46px)}
+.head p{margin:8px auto 0;max-width:540px}
+form{display:grid;gap:16px}
+label,legend{font-weight:700;font-size:14px}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:2px solid #E8A9C0;border-radius:14px;background:var(--soft)}
+input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+textarea{min-height:100px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+fieldset{border:0;margin:0;padding:0}
+.gifts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.gifts label{cursor:pointer}
+.gifts input{position:absolute;opacity:0}
+.gifts .g{display:block;width:62px;height:62px;padding:8px;border-radius:18px;border:2px solid #E8A9C0;background:var(--soft);transition:transform .2s}
+.gifts .g:hover{transform:translateY(-4px) rotate(-5deg)}
+.gifts input:checked+.g{border-color:var(--deep);background:#FFDDE9;transform:scale(1.12)}
+.gifts input:focus-visible+.g{outline:3px solid var(--deep);outline-offset:2px}
+.gifts svg,.gsvg{width:100%;height:100%;display:block}
+.photo-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#preview{width:84px;height:84px;object-fit:cover;border-radius:16px;display:none}
+.note{font-size:13px;color:#7A3D57}
+.err{color:#A3153F;font-weight:700;min-height:20px}
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.wish{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 28px rgba(255,143,181,.3);display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(24px) scale(.96);transition:opacity .6s,transform .6s}
+.wish.in{opacity:1;transform:none}
+.wish:nth-child(3n+2){background:#FFF1F6}
+.wish:nth-child(3n){background:#FFF9EA}
+.wish .top{display:flex;gap:12px;align-items:center}
+.wish .gi{width:48px;height:48px;flex:none}
+.wish .who{font-weight:700;font-size:17px}
+.wish .when{font-size:12px;color:#7A3D57}
+.wish p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dua{border-left:0;background:#FFE3EE;border-radius:14px;padding:10px 14px}
+.dua small{display:block;font-weight:700;color:var(--deep)}
+.wish img.pic{width:100%;max-height:300px;object-fit:cover;border-radius:16px}
+.reply{background:linear-gradient(135deg,#FF8FB5,#FFB3CC);color:#3F0F27;border-radius:18px 18px 18px 4px;padding:12px 14px}
+.reply small{display:block;font-weight:700}
+.adm{display:none;gap:8px;flex-direction:column}
+body.admin .adm{display:flex}
+.adm textarea{min-height:64px}
+.empty{text-align:center;padding:30px}
+/* wishlist */
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wl li{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:12px 16px}
+.wl .claimed{font-weight:700;color:var(--deep)}
+.wl-add{display:none;margin-top:16px;gap:10px}
+body.admin .wl-add{display:flex}
+/* surprise */
+.box{text-align:center}
+.boxbtn{background:none;border:0;padding:0;width:170px;margin:10px auto}
+.boxbtn:hover .lid,.boxbtn:focus-visible .lid{transform:translateY(-8px)}
+.lid{transition:transform .5s;transform-box:fill-box}
+.open .lid{transform:translateY(-60px) rotate(-18deg);transform-origin:left bottom}
+.shake{animation:shake .5s}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.surprise{display:none;margin-top:18px;font-size:18px;font-weight:600;white-space:pre-wrap}
+.open+.surprise,.surprise.show{display:block;animation:pop .8s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+footer{text-align:center;padding:40px 20px 60px;font-size:14px}
+dialog{border:0;border-radius:24px;padding:24px;max-width:360px;width:92%;box-shadow:0 20px 60px rgba(90,36,64,.4)}
+dialog::backdrop{background:rgba(90,36,64,.45)}
+.demo{position:fixed;left:10px;bottom:10px;z-index:60;background:#fff;border:2px solid var(--deep);border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700;max-width:260px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.balloon{width:52px}section{padding:56px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wish{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+
+<section class="hero" id="top">
+<div class="balloon" style="left:6%;top:12%;animation-delay:0s" data-g="balloon"></div>
+<div class="balloon" style="right:8%;top:16%;animation-delay:1.2s;filter:hue-rotate(40deg)" data-g="balloon"></div>
+<div class="balloon" style="left:14%;bottom:14%;animation-delay:2.1s;filter:hue-rotate(-20deg)" data-g="balloon"></div>
+<div class="balloon" style="right:14%;bottom:18%;animation-delay:.6s" data-g="balloon"></div>
+<div class="hero-gift" data-g="gift" aria-hidden="true"></div>
+<p class="hi" id="hi">Hi! I'm a friend of Talia. Come here, everyone, and give her all your love. Make a wish, share your best memory with her and write a dua for her.</p>
+<h1>Happy Birthday<br>Talia!</h1>
+<div class="count" id="count" role="timer" aria-live="off"></div>
+<a class="btn" href="#wish">Send your love</a>
+<div class="scroll-hint" aria-hidden="true">scroll down</div>
+</section>
+
+<section id="wish">
+<div class="head"><h2>Wish Talia</h2><p>Leave your name, a lovely message, a dua and your best photo together. Talia will reply to you here.</p></div>
+<div class="panel">
+<form id="wishForm" novalidate>
+<div class="row2">
+<div><label for="fName">Your name</label><input id="fName" type="text" maxlength="40" autocomplete="name" required></div>
+<div><label for="fRel">Who are you to Talia? (optional)</label><input id="fRel" type="text" maxlength="40" placeholder="Best friend, cousin, classmate..."></div>
+</div>
+<div><label for="fMsg">Your birthday wish</label><textarea id="fMsg" maxlength="600" required></textarea></div>
+<div><label for="fDua">A dua for Talia (optional)</label><textarea id="fDua" maxlength="600"></textarea></div>
+<fieldset><legend>Pick a gift to send her</legend><div class="gifts" id="giftPick"></div></fieldset>
+<div class="photo-row">
+<div><label for="fPhoto">Your best memory photo with her (optional)</label><br><input id="fPhoto" type="file" accept="image/*"></div>
+<img id="preview" alt="Photo preview">
+</div>
+<div class="err" id="err" role="alert"></div>
+<button class="btn" type="submit" id="send">Send with love</button>
+<div class="note">Your wish is visible to everyone who opens this page.</div>
+</form>
+</div>
+</section>
+
+<section id="wall">
+<div class="head"><h2>Wall of Love</h2><p id="tally"></p></div>
+<div class="wall" id="wallList"></div>
+</section>
+
+<section id="wishlist">
+<div class="head"><h2>Talia's Wishlist</h2><p>Want to give her something real? Pick one and tell her you are on it.</p></div>
+<div class="panel">
+<ul class="wl" id="wlList"></ul>
+<form class="wl-add" id="wlForm"><input type="text" id="wlText" maxlength="80" aria-label="New wishlist item" placeholder="Add a wishlist item" required><button class="btn small" type="submit">Add</button></form>
+</div>
+</section>
+
+<section id="surprise" class="box">
+<div class="head"><h2>A Surprise Gift Box</h2><p id="boxHint"></p></div>
+<button class="boxbtn" id="boxBtn" aria-label="Open the gift box" data-big="1"></button>
+<div class="surprise" id="boxMsg" role="status"></div>
+</section>
+
+<footer>Made with love for Talia &nbsp;·&nbsp; <button class="btn ghost small" id="adminBtn">Admin</button></footer>
+
+<dialog id="login">
+<form method="dialog" id="loginForm">
+<h2 style="font-size:28px">Admin sign in</h2>
+<label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="username">
+<label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password">
+<div class="err" id="aErr" role="alert"></div>
+<div style="display:flex;gap:10px"><button class="btn small" type="submit" value="go">Sign in</button><button class="btn ghost small" type="button" id="aCancel">Close</button></div>
+</form>
+</dialog>
+<div class="demo" id="demoBadge" hidden>Demo mode: wishes are saved only in this browser. Add your Firebase keys to go live.</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+/* ===== EDIT THIS PART ===== */
+const CONFIG = {
+  birthday: "2027-01-02T00:00:00",
+  surpriseMessage: "Happy birthday, Talia!\nYou make every day brighter just by being you.\nMay this year bring you all the happiness, love and little surprises you deserve.\nThis whole page was made with love, just for you.",
+  firebase: { apiKey:"AIzaSyCfd1axpfsIRqJRGtJcncPpkXNhNdHnWMw", authDomain:"talia-birthday-4d20a.firebaseapp.com", projectId:"talia-birthday-4d20a", appId:"1:994093710522:web:bfb9c6ed0883a974dd1683" }
+};
+/* ========================== */
+
+const $ = (s) => document.querySelector(s);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GIFTS = {
+  heart:'<path d="M24 42S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 25-18 25z" fill="#FF7FA8"/><path d="M14 14q3-3 6 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>',
+  balloon:'<ellipse cx="24" cy="18" rx="12" ry="15" fill="#FFB3CC"/><ellipse cx="19" cy="12" rx="3" ry="5" fill="#fff" opacity=".5"/><path d="M24 33l-3 4h6z" fill="#FF7FA8"/><path d="M24 37c-4 4 4 5 0 9" stroke="#C2336B" fill="none" stroke-width="1.5"/>',
+  gift:'<rect x="7" y="20" width="34" height="22" rx="3" fill="#FFB3CC"/><g class="lid"><rect x="5" y="14" width="38" height="8" rx="3" fill="#FF7FA8"/><path d="M24 14c-6-9-14-3-8 0zM24 14c6-9 14-3 8 0z" fill="none" stroke="#C2336B" stroke-width="2.5"/></g><rect x="21" y="20" width="6" height="22" fill="#FFF3F7"/>',
+  cake:'<rect x="8" y="24" width="32" height="16" rx="3" fill="#FFD1E1"/><path d="M8 28q4 5 8 0t8 0 8 0 8 0" fill="none" stroke="#FF7FA8" stroke-width="3"/><rect x="22" y="14" width="4" height="10" fill="#FF7FA8"/><path d="M24 6q4 4 0 7q-4-3 0-7z" fill="#FFC857"/>',
+  star:'<path d="M24 5l5.5 12 13 1.5-9.7 8.8 2.8 12.9L24 33l-11.6 7.2 2.8-12.9L5.5 18.5l13-1.5z" fill="#FFD36E"/>',
+  flower:'<g fill="#FF9DBD"><circle cx="24" cy="12" r="8"/><circle cx="36" cy="21" r="8"/><circle cx="31" cy="35" r="8"/><circle cx="17" cy="35" r="8"/><circle cx="12" cy="21" r="8"/></g><circle cx="24" cy="24" r="6" fill="#FFE27A"/>'
+};
+const GIFT_NAMES = {heart:'Heart',balloon:'Balloon',gift:'Gift box',cake:'Cake',star:'Star',flower:'Flower'};
+function gsvg(k){ return '<svg class="gsvg" viewBox="0 0 48 48" aria-hidden="true">'+(GIFTS[k]||GIFTS.heart)+'</svg>'; }
+function el(tag, props, ...kids){
+  const n = document.createElement(tag);
+  for (const k in (props||{})) { if (k==='class') n.className = props[k]; else if (k==='text') n.textContent = props[k]; else n.setAttribute(k, props[k]); }
+  kids.forEach(c => c && n.append(c));
+  return n;
+}
+
+/* ---------- decorations ---------- */
+document.querySelectorAll('[data-g]').forEach(n => { n.innerHTML = gsvg(n.dataset.g); });
+const fx = $('#fx');
+function spawnHeart(){
+  if (REDUCE || document.hidden) return;
+  const h = el('div', {class:'rise'});
+  const s = 14 + Math.random()*26;
+  h.style.cssText = `left:${Math.random()*100}%;width:${s}px;opacity:${.4+Math.random()*.5};animation-duration:${6+Math.random()*6}s;--dx:${(Math.random()-.5)*120}px`;
+  h.innerHTML = gsvg(Math.random()<.8 ? 'heart' : 'star');
+  fx.append(h); setTimeout(() => h.remove(), 13000);
+}
+setInterval(spawnHeart, 900);
+function confetti(){
+  if (REDUCE) return;
+  const cols = ['#FF7FA8','#FFB3CC','#FFC857','#C2336B','#FFD1E1','#B79CFF'];
+  for (let i=0;i<70;i++){
+    const c = el('div',{class:'conf'});
+    c.style.cssText = `left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s;--dx:${(Math.random()-.5)*200}px`;
+    fx.append(c); setTimeout(() => c.remove(), 6500);
+  }
+}
+const pick = $('#giftPick');
+Object.keys(GIFTS).forEach((k,i) => {
+  const lab = el('label');
+  const inp = el('input',{type:'radio',name:'gift',value:k}); if (i===0) inp.checked = true;
+  const g = el('span',{class:'g'}); g.innerHTML = gsvg(k);
+  lab.append(inp, g, el('span',{class:'sr',text:GIFT_NAMES[k]}));
+  pick.append(lab);
+});
+
+/* ---------- countdown ---------- */
+const target = new Date(CONFIG.birthday).getTime();
+function unlocked(){ return Date.now() >= target || location.hash === '#unlock'; }
+function tick(){
+  const box = $('#count'), d = target - Date.now();
+  if (d <= 0){ box.textContent = 'It is Talia\'s birthday today!'; return; }
+  const parts = [[Math.floor(d/864e5),'days'],[Math.floor(d/36e5)%24,'hours'],[Math.floor(d/6e4)%60,'min'],[Math.floor(d/1e3)%60,'sec']];
+  box.replaceChildren(...parts.map(p => el('div',{}, el('b',{text:String(p[0])}), el('span',{text:p[1]}))));
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- storage layer ---------- */
+const LIVE = !!CONFIG.firebase.apiKey;
+let store;
+if (LIVE){
+  firebase.initializeApp(CONFIG.firebase);
+  const db = firebase.firestore(), auth = firebase.auth(), TS = firebase.firestore.FieldValue.serverTimestamp;
+  const snap = (cb) => (s) => cb(s.docs.map(d => ({id:d.id, ...d.data()})));
+  store = {
+    onWishes: cb => db.collection('wishes').orderBy('createdAt','desc').onSnapshot(snap(cb)),
+    addWish: w => db.collection('wishes').add({...w, reply:'', createdAt: TS()}),
+    reply: (id,t) => db.collection('wishes').doc(id).update({reply:t, repliedAt: TS()}),
+    delWish: id => db.collection('wishes').doc(id).delete(),
+    onList: cb => db.collection('wishlist').orderBy('text').onSnapshot(snap(cb)),
+    addItem: t => db.collection('wishlist').add({text:t, claimedBy:''}),
+    delItem: id => db.collection('wishlist').doc(id).delete(),
+    claim: (id,n) => db.collection('wishlist').doc(id).update({claimedBy:n}),
+    signIn: (e,p) => auth.signInWithEmailAndPassword(e,p),
+    signOut: () => auth.signOut(),
+    onAuth: cb => auth.onAuthStateChanged(cb)
+  };
+} else {
+  $('#demoBadge').hidden = false;
+  const ls = (k,v) => v === undefined ? JSON.parse(localStorage.getItem(k) || '[]') : localStorage.setItem(k, JSON.stringify(v));
+  const subs = {wishes:[], list:[]};
+  const fire = k => subs[k].forEach(cb => cb(ls(k)));
+  const id = () => Math.random().toString(36).slice(2);
+  let authCb = () => {}, user = null;
+  if (!ls('list').length) ls('list', [{id:id(),text:'Pink flowers',claimedBy:''},{id:id(),text:'A cozy blanket',claimedBy:''},{id:id(),text:'Her favourite book',claimedBy:''}]);
+  store = {
+    onWishes: cb => { subs.wishes.push(cb); cb(ls('wishes')); },
+    addWish: async w => { ls('wishes',[{...w,id:id(),reply:'',createdAt:Date.now()},...ls('wishes')]); fire('wishes'); },
+    reply: async (i,t) => { ls('wishes', ls('wishes').map(x => x.id===i ? {...x,reply:t} : x)); fire('wishes'); },
+    delWish: async i => { ls('wishes', ls('wishes').filter(x => x.id!==i)); fire('wishes'); },
+    onList: cb => { subs.list.push(cb); cb(ls('list')); },
+    addItem: async t => { ls('list',[...ls('list'),{id:id(),text:t,claimedBy:''}]); fire('list'); },
+    delItem: async i => { ls('list', ls('list').filter(x => x.id!==i)); fire('list'); },
+    claim: async (i,n) => { ls('list', ls('list').map(x => x.id===i ? {...x,claimedBy:n} : x)); fire('list'); },
+    signIn: async (e,p) => { if (p !== 'demo') throw new Error('Demo password is: demo'); user = {email:e}; authCb(user); },
+    signOut: async () => { user = null; authCb(null); },
+    onAuth: cb => { authCb = cb; cb(null); }
+  };
+}
+
+/* ---------- state ---------- */
+let isAdmin = false, wishes = [], items = [], deferred = false;
+function fmt(t){
+  const d = t && t.toDate ? t.toDate() : new Date(t || Date.now());
+  return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+}
+
+/* ---------- wall ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1}) : null;
+function renderWall(){
+  const ae = document.activeElement;
+  if (ae && ae.closest && ae.closest('.adm') && ae.tagName === 'TEXTAREA'){ deferred = true; return; }
+  deferred = false;
+  const list = $('#wallList');
+  $('#tally').textContent = wishes.length ? wishes.length + (wishes.length === 1 ? ' heart' : ' hearts') + ' for Talia so far' : '';
+  if (!wishes.length){ list.replaceChildren(el('div',{class:'empty panel',text:'No wishes yet. Be the first to send love!'})); return; }
+  list.replaceChildren(...wishes.map(w => {
+    const top = el('div',{class:'top'});
+    const gi = el('div',{class:'gi'}); gi.innerHTML = gsvg(w.gift);
+    const meta = el('div',{}, el('div',{class:'who',text:w.name}), el('div',{class:'when',text:(w.relation ? w.relation + ' · ' : '') + fmt(w.createdAt)}));
+    top.append(gi, meta);
+    const card = el('article',{class:'wish'}, top, el('p',{text:w.message}));
+    if (w.dua) card.append(el('div',{class:'dua'}, el('small',{text:'Dua for Talia'}), el('span',{text:w.dua})));
+    if (typeof w.photo === 'string' && w.photo.startsWith('data:image/')) card.append(el('img',{class:'pic',alt:'Memory shared by ' + w.name, src:w.photo, loading:'lazy'}));
+    if (w.reply) card.append(el('div',{class:'reply'}, el('small',{text:'Talia replied'}), el('span',{text:w.reply})));
+    const adm = el('div',{class:'adm'});
+    const ta = el('textarea',{'aria-label':'Reply to '+w.name, maxlength:'500'}); ta.value = w.reply || '';
+    const send = el('button',{class:'btn small',type:'button',text:w.reply ? 'Update reply' : 'Reply as Talia'});
+    send.onclick = async () => { await store.reply(w.id, ta.value.trim()); ta.blur(); };
+    const del = el('button',{class:'btn ghost small',type:'button',text:'Delete wish'});
+    del.onclick = () => { if (confirm('Delete this wish?')) store.delWish(w.id); };
+    adm.append(ta, send, del); card.append(adm);
+    io ? io.observe(card) : card.classList.add('in');
+    return card;
+  }));
+}
+document.addEventListener('focusout', () => { if (deferred) setTimeout(renderWall, 200); });
+store.onWishes(ws => { wishes = ws; renderWall(); });
+
+/* ---------- wishlist ---------- */
+function renderList(){
+  const ul = $('#wlList');
+  if (!items.length){ ul.replaceChildren(el('li',{text:'Wishlist coming soon.'})); return; }
+  ul.replaceChildren(...items.map(it => {
+    const li = el('li',{}, el('span',{text:it.text}));
+    const right = el('span',{});
+    if (it.claimedBy) right.append(el('span',{class:'claimed',text:'Taken by ' + it.claimedBy}));
+    else { const b = el('button',{class:'btn small',type:'button',text:"I'll get this"}); b.onclick = () => { const n = (prompt('Your name?') || '').trim().slice(0,40); if (n) store.claim(it.id, n); }; right.append(b); }
+    if (isAdmin){ const d = el('button',{class:'btn ghost small',type:'button',text:'Remove',style:'margin-left:8px'}); d.onclick = () => store.delItem(it.id); right.append(d); }
+    li.append(right); return li;
+  }));
+}
+store.onList(l => { items = l; renderList(); });
+$('#wlForm').onsubmit = async e => { e.preventDefault(); const t = $('#wlText').value.trim(); if (t){ await store.addItem(t); $('#wlText').value = ''; } };
+
+/* ---------- send a wish ---------- */
+let photoData = '';
+function shrink(file, max, q){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => rej(new Error('bad image')); img.src = url;
+  });
+}
+$('#fPhoto').onchange = async e => {
+  const f = e.target.files[0]; photoData = ''; $('#preview').style.display = 'none';
+  if (!f) return;
+  try {
+    let d = await shrink(f, 900, .75);
+    if (d.length > 600000) d = await shrink(f, 640, .6);
+    if (d.length > 650000) throw new Error('big');
+    photoData = d; $('#preview').src = d; $('#preview').style.display = 'block';
+  } catch(_) { $('#err').textContent = 'That photo could not be used. Please try another one.'; e.target.value = ''; }
+};
+$('#wishForm').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('#fName').value.trim(), message = $('#fMsg').value.trim();
+  if (!name || !message){ $('#err').textContent = 'Please add your name and your wish.'; return; }
+  $('#err').textContent = ''; const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    await store.addWish({name, relation:$('#fRel').value.trim(), message, dua:$('#fDua').value.trim(), gift:document.querySelector('input[name=gift]:checked').value, photo:photoData});
+    e.target.reset(); photoData = ''; $('#preview').style.display = 'none';
+    confetti(); btn.textContent = 'Sent! Thank you';
+    setTimeout(() => $('#wall').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth'}), 900);
+  } catch(_) { $('#err').textContent = 'Could not send. Please check your connection and try again.'; btn.textContent = 'Send with love'; }
+  btn.disabled = false; setTimeout(() => { btn.textContent = 'Send with love'; }, 3500);
+};
+
+/* ---------- surprise box ---------- */
+const boxBtn = $('#boxBtn'); boxBtn.innerHTML = gsvg('gift');
+function boxState(){
+  $('#boxHint').textContent = unlocked() ? 'Open it, Talia! This one is just for you.' : 'This box opens on Talia\'s birthday, 2 January.';
+}
+boxState(); setInterval(boxState, 30000);
+$('#boxMsg').textContent = '';
+boxBtn.onclick = () => {
+  if (!unlocked()){ boxBtn.classList.remove('shake'); void boxBtn.offsetWidth; boxBtn.classList.add('shake'); return; }
+  boxBtn.classList.add('open'); $('#boxMsg').textContent = CONFIG.surpriseMessage; confetti();
+};
+
+/* ---------- admin ---------- */
+const dlg = $('#login');
+$('#adminBtn').onclick = async () => { if (isAdmin){ await store.signOut(); } else { $('#aErr').textContent = ''; dlg.showModal(); } };
+$('#aCancel').onclick = () => dlg.close();
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  try { await store.signIn($('#aEmail').value.trim(), $('#aPass').value); dlg.close(); $('#aPass').value = ''; }
+  catch(err){ $('#aErr').textContent = LIVE ? 'Sign in failed. Check email and password.' : err.message; }
+};
+store.onAuth(u => {
+  isAdmin = !!u; document.body.classList.toggle('admin', isAdmin);
+  $('#adminBtn').textContent = isAdmin ? 'Sign out' : 'Admin';
+  renderWall(); renderList();
+});
+</script>
+</body>
+</html>
